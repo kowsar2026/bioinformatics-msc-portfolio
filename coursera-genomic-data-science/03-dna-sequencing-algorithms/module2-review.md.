@@ -1,0 +1,53 @@
+# Module 2 review: Preprocessing, indexing and approximate matching
+
+Course: Algorithms for DNA Sequencing (Johns Hopkins, Coursera)
+
+## Lectures finished
+- Week 2 Introduction
+- Boyer-Moore basics
+- Boyer-Moore: putting it all together
+- Diversion: Repetitive elements
+- Practical: Implementing Boyer-Moore
+- Preprocessing
+- Indexing and the k-mer index
+- Ordered structures for indexing
+- Hash tables for indexing
+- Practical: Implementing a k-mer index
+- Variations on k-mer indexes
+- Genome indexes used in research
+- Approximate matching, Hamming and edit distance
+- Pigeonhole principle
+- Practical: Implementing the pigeonhole principle
+
+## Questions and my answers
+
+**1. Boyer-Moore (pattern GCTA under text window TTGC)**
+The mismatch is at position 3 (C vs A), and the bad character is C. The rightmost C in the pattern is at position 1, so the bad character shift is 3 - 1 = 2.
+*Corrected after review:* the good suffix rule gives only the minimum shift of 1, because nothing had matched yet. Boyer-Moore takes the larger shift, so the final shift is 2 and the skips are 1 (skips = shift - 1). The larger shift is safe because both rules only skip alignments that cannot match.
+
+**2. Repeats**
+A repeat is a sequence that appears many times in the genome, like ATATATATA. A read can match several identical copies, so it is hard to tell where it came from.
+
+**3. k-mer index (t = ACACA, k = 2)**
+Index: (AC,0) (AC,2) (CA,1) (CA,3). The first k-mer of ACA is AC, which has 2 hits (positions 0 and 2). After checking the rest of the pattern, the matches are at positions 0 and 2.
+
+**4. Hash tables vs sorted lists**
+A collision is when a hash function maps two different keys to the same slot. A sorted list can do range queries, but a hash table can't, because it doesn't keep keys in order.
+
+**5. Subsequences**
+*Corrected after review:* ACT is a subsequence of AGCCT (A at 0, C at 2, T at 4) but not a substring. Every substring is a subsequence, but not every subsequence is a substring. A subsequence index uses letters at spaced positions, so a mismatch on a skipped position doesn't stop the match.
+
+**6. Suffix array of ACAC**
+Suffixes: 0 ACAC, 1 CAC, 2 AC, 3 C. Sorted: AC (2), ACAC (0), C (3), CAC (1). The suffix array is [2, 0, 3, 1]. We store only the positions to save memory.
+
+**7. Three indexes**
+Suffix tree, suffix array and FM index. The FM index uses the least memory.
+
+**8. Distances**
+Hamming distance between GATTACA and GACTATA is 2. Edit distance between ACGT and AGT is 1. Hamming counts only substitutions and needs equal lengths. Edit distance also counts insertions and deletions.
+
+**9. Pigeonhole principle (length 12, up to 2 edits)**
+Split into 3 pieces of 4 letters. Each edit can spoil at most one piece, so at least one piece has no edits and matches exactly.
+
+**10. Online vs offline**
+Online: Boyer-Moore. Offline: k-mer index and suffix array. Offline methods are fast for repeated searches on the same text, because the index is built once.
